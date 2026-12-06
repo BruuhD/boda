@@ -1116,17 +1116,6 @@ h2.script{font-size:clamp(54px,15.5vw,84px)}
     }
     tick(); setInterval(tick, 1000);
 
-    const gal = document.getElementById('gallery');
-    const gdots = document.getElementById('gdots');
-    [...gal.children].forEach((_, i) => gdots.insertAdjacentHTML('beforeend', `<i class="${i ? '' : 'on'}"></i>`));
-    gal.addEventListener('scroll', () => {
-      const figs = [...gal.children];
-      const mid = gal.scrollLeft + gal.clientWidth / 2;
-      let best = 0, bd = Infinity;
-      figs.forEach((f, i) => { const c = f.offsetLeft + f.offsetWidth / 2; const dd = Math.abs(c - mid); if (dd < bd) { bd = dd; best = i; } });
-      [...gdots.children].forEach((d, i) => d.classList.toggle('on', i === best));
-    }, { passive: true });
-
     const q = new URLSearchParams(location.search);
     const guest = q.get('invitado'), passes = parseInt(q.get('pases'), 10);
     if (guest) {
@@ -1150,7 +1139,7 @@ h2.script{font-size:clamp(54px,15.5vw,84px)}
       let text = `¡Hola Daniel y Jessica! 💛\nSoy ${name}.\n${att}`;
       if (att.startsWith('Sí')) text += ` (${pax} ${pax === '1' ? 'persona' : 'personas'})`;
       if (msg) text += `\n\n${msg}`;
-      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, '_blank');
+      location.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     });
   </script>
 </body>
